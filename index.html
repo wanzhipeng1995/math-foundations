@@ -1,0 +1,198 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数感小课 · 四周数学入门</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#20283c;background:#faf9f6;font:16px/1.75 system-ui,"Microsoft Yahei",sans-serif}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:transparent;padding:9px 16px;border-radius:11px;font-weight:600}button:hover{background:#eae9fb}button:disabled{opacity:.45;cursor:default}header,.row,.brand,.links,.range{display:flex;align-items:center;gap:12px}header{height:74px;border-bottom:1px solid #e5e4df;background:white;justify-content:space-between;padding:0 max(4vw,(100vw - 1190px)/2)}.brand{font-weight:850;font-size:21px;letter-spacing:1px}.logo{background:#6351cc;color:white;display:grid;grid-template-columns:1fr 1fr;line-height:15px;font:bold 16px/15px Arial;text-align:center;width:38px;padding:4px;border-radius:12px;transform:rotate(-6deg)}.links button,small,.sub{font-size:14px}.sub,small{color:#626a79}.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:5%;max-width:1190px;width:92%;margin:34px auto}aside{padding-right:22px;border-right:1px solid #e4e4de}main{max-width:830px;padding:4px 0 50px}.row{justify-content:space-between}progress{width:100%;height:9px;accent-color:#6857d5;border:none;border-radius:10px;overflow:hidden;background:#e8e6ef}progress::-webkit-progress-bar{background:#e8e6ef}progress::-webkit-progress-value{background:#6956cc;border-radius:8px}nav h4{margin:20px 0 6px;font-size:14px}nav button{display:flex;align-items:center;width:100%;font-weight:500;padding:7px 10px;font-size:15px;gap:10px;text-align:left}nav span{font:13px system-ui;color:#72798a}nav i{margin-left:auto;font:14px system-ui;color:#aaa}nav .active,.badge{background:#ece8ff;color:#5541bd;font-weight:700}.badge{display:inline-block;font-size:13px;padding:3px 11px;border-radius:8px}h1{font-size:clamp(28px,3.1vw,40px);line-height:1.35;margin:12px 0 9px;letter-spacing:-1px}p{margin:8px 0 16px}h2{font-size:21px;margin:0}h3{font-size:18px;margin:0 0 10px}.lab{background:radial-gradient(#bfdcd550 1px,transparent 1px) 0 0/15px 15px,#e1f3eb;border:1px solid #c9e6db;border-radius:22px;padding:22px 28px;margin:23px 0;color:#17534a}.lab strong{font-size:14px;letter-spacing:1px}.visual{display:flex;align-items:center;justify-content:center;min-height:150px;gap:16px;flex-wrap:wrap;padding:20px 0}.group{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px}.orange{width:clamp(25px,4vw,48px)}.formula{font-size:clamp(22px,3vw,32px);font-weight:750;text-align:center;line-height:1.35}.range{margin:18px auto 0;max-width:485px;font-size:14px}.range input{flex:1;min-width:40px;accent-color:#167565}.range b{background:white;border-radius:8px;padding:2px 10px}.center{text-align:center}.card,dialog{background:white;border:1px solid #e3e3df;padding:24px 28px;border-radius:19px;margin:18px 0}.card p:last-child{margin-bottom:0}.primary{color:white;background:#6250c9}.primary:hover{background:#4938af}.outline,select,input[type=text]{border:1px solid #d8d8e3;background:white;padding:9px 14px;border-radius:10px}.outline:hover{background:#efedff}.steps{padding-left:25px;margin-bottom:0}.steps li{padding:3px 0 4px 6px}.steps li::marker,.purple{color:#614ccb;font-weight:700}.call{padding:16px 0;flex-wrap:wrap}.q{font-size:17px;font-weight:600;margin:10px 0 14px}.answer{display:flex;gap:8px;flex-wrap:wrap}input[type=text]{width:165px;min-width:0}.ok,.bad{border-radius:10px;padding:12px 16px;margin-top:15px;background:#e5f7ee;color:#126349}.bad{background:#fff1df;color:#87400d}dialog{margin:auto;width:min(520px,94vw);max-height:85vh;color:inherit}dialog::backdrop{background:#20233b66}dialog button{margin:4px}#mobile{display:none}#warn{background:#ffe6be;text-align:center}.bar{width:100%;max-width:460px;height:60px;display:flex;gap:3px}.bar i{background:#fff;flex:1;border-radius:6px}.bar .fill{background:#39a18d}.bar+.bar{margin-top:8px}.num{border-bottom:3px solid #64ac9b;padding:6px;font-weight:bold}.hit{background:#1c7564;color:white;border-radius:10px}.visual svg:not(.orange){width:min(100%,460px)}summary{cursor:pointer;color:#6452b5;font-size:14px;margin-top:12px}details p{font-size:15px}.muted{color:#626a79;font-size:15px}.correct{color:#167565}footer{margin-top:26px;font-size:13px;color:#697082}
+@media(max-width:800px){.layout{display:block;margin:16px auto}aside{display:none}#mobile{display:block;width:100%;margin-bottom:20px}header{height:62px}.brand{font-size:17px;gap:7px}.links{gap:0}.links button{padding:8px;font-size:13px}.card,.lab{padding:18px}.visual{gap:5px;min-height:124px}.num{padding:4px;font-size:13px}.row{gap:7px}.lab .sub{font-size:12px}input[type=text]{width:135px}.orange{width:min(7vw,40px)}.logo{width:34px}.call button{flex:auto}.group{gap:2px}}
+</style>
+<header><div class="brand"><div class="logo"><span>+</span><span>−</span><span>×</span><span>÷</span></div>数感小课</div><div class="links"><button onclick="review()" id="errors"></button><button onclick="records()">学习记录</button></div></header>
+<div id="warn"></div><div class="layout"><aside id="side"></aside><section><select id="mobile" aria-label="选择课程" onchange="go(+this.value)"></select><main id="main"></main></section></div><dialog id="modal"></dialog>
+<script>
+
+
+const weeks=['从数量到运算','认识一个整体','比较与方向','心算与增长']
+const L=[
+['加法与减法','合起来有多少？','把两堆橘子放在一起，用加法。从总数里拿走一部分，找还剩多少，用减法。','再放入几个',1,8,3,'篮子里原有 8 个橘子，吃掉 3 个，还剩几个？','原有 8 个，吃掉后数量变少。|用减法算出 8 − 3 = 5 个。|倒过来检查，剩下的 5 个加上吃掉的 3 个，正好是 8 个。','分清是求总数、剩下的数量，还是两者相差多少。'],
+['乘法与除法','每一组都一样多','几个一样大的组相加，可以写成乘法。已知总数，要平均分，或想知道能分几组，就用除法。','每袋几个',1,6,4,'18 个橘子，每袋装 6 个，要几袋？','从 18 里每次拿走 6，依次剩下 12、6、0。|一共拿了 3 次，所以 18 ÷ 6 = 3 袋。|用乘法检查，3 袋 × 每袋 6 个 = 18 个。','组数 × 每组数量 = 总数。'],
+['混合运算','先算哪一步？','先算括号里面。没有括号时，先乘除，后加减。同一级的运算从左往右算。','每袋几个',1,6,3,'24 ÷ 4 × 2 怎样算？','乘法和除法是同一级，先算左边的 24 ÷ 4 = 6。|再算 6 × 2 = 12。|如果题目改成 24 ÷ (4 × 2)，就先算括号里的 8，结果变成 3。','先圈出括号，再看乘除。遇到同一级，按从左到右的顺序。'],
+['分数','一整块，平均分','把一块巧克力平均分成 8 份，取 3 份就是 3/8，读作八分之三。下面的数叫分母，上面的数叫分子。','涂色份数',0,8,3,'12 块饼干的 3/4 是几块？','分母 4 表示把全部饼干平均分成 4 份。|每份 12 ÷ 4 = 3 块。|分子 3 表示取 3 份，一共取 3 × 3 = 9 块。','先除以分母求一份，再乘分子。分母相同时只加减分子。'],
+['小数','小数点后的每一位','1 元等于 10 角，也等于 100 分。小数点后第一位表示十分之几，第二位表示百分之几。0.50 和 0.5 一样大。','有几角',0,10,6,'2.5 元加 0.35 元，一共多少钱？','把 2.5 写成 2.50，让两笔钱的小数点对齐。|50 分加 35 分是 85 分，元的部分还是 2。|合起来就是 2.85 元。做减法也要对齐小数点。','先统一单位。1 角是 0.1 元，1 分是 0.01 元。'],
+['百分比','先找出哪个数是 100%','百分之几表示把整体平均分成 100 份，取其中几份。25% = 25/100 = 0.25。求占比时，用部分除以整体，再乘 100 写成百分数。','优惠百分之几',0,100,25,'100 元先涨 20%，再降 20%，会回到原价吗？','先涨 100 × 0.2 = 20 元，现价 120 元。|第二次以 120 元为整体，要减去 120 × 0.2 = 24 元。|最后剩 96 元。两次变化的百分数一样，计算的起点变了。','涨价加上变化量，降价减去变化量。先找变化前的价格。'],
+['倍数','把一个量当作一份','小杯有 2 格，大杯有 6 格。大杯里放得下 3 个小杯的量，所以大杯是小杯的 3 倍。','下方是几倍',1,5,3,'小林有 4 本书，小安的书比小林多 2 倍。小安有几本？','小林的 4 本算一份。多 2 倍，就是另外多出 2 份。|小安共有 1 + 2 = 3 份，合计 4 × 3 = 12 本。|留意措辞，如果说“是 2 倍”，就只有 8 本。','求几倍用除法。比原来多几倍，要把原来的一份也算进去。'],
+['比与比例','按同样的比例调果汁','果汁和水的比是 1∶3，表示每 1 份果汁搭配 3 份水。两边同时乘同一个正数，味道不变。','每份多少毫升',10,60,30,'果汁与水按 2∶3 调配，共 250 毫升，要多少果汁？','两种液体合起来有 2 + 3 = 5 份。|每份是 250 ÷ 5 = 50 毫升。|果汁占 2 份，所以需要 50 × 2 = 100 毫升。','给出总量就先加份数。给出其中一种的量，就用它除以对应的份数。'],
+['正数与负数','在零的两边走一走','把 0 当作起点，右边是正数，左边是负数。越往右数越大。升温向右走，降温向左走，经过 0 也可以继续。','当前温度',-5,5,-2,'从 −3℃ 升到 2℃，一共升了几度？','从 −3 走到 0，向右走 3 格。|从 0 再走到 2，又走了 2 格。|总共走了 3 + 2 = 5 格，所以升了 5℃。','标好起点和 0。升温往右，降温往左。距离取非负数。'],
+['估算与心算','先看大概，再算准确','估算时可以换成附近的整十数。个位是 0 到 4 就往下取，5 到 9 就往上取。心算想得到准确值，还要把多算或少算的补回来。','第二个加数',15,24,19,'怎样心算 63 − 29？','把 29 看成 30，先算 63 − 30 = 33。|刚才多减了 1，所以要补回 1。|准确结果是 34。验算，34 + 29 = 63。','先看题目要估算还是准确值。多加的要减去，多减的要加回。'],
+['指数','连续翻倍会怎样？','2 的 3 次方写作 2³，意思是 3 个 2 连乘。底数是反复出现的数，指数告诉你有几个这样的数相乘。','翻倍次数',1,6,3,'一张纸对折 4 次，理想情况下叠成几层？','起初有 1 层，每对折一次，层数变成原来的 2 倍。|依次得到 2、4、8、16 层。|写成乘法是 2 × 2 × 2 × 2 = 2⁴ = 16。','每变化一次就乘一次。第 1 天到第 3 天只经历两次变化。'],
+['简单复利','上一次的增加也算进去','假设每轮增加 10%，且全部保留。下一轮以新的总量为起点，这就是复利的思路。这里用积分模拟。','增长轮数',1,4,2,'100 积分每轮增长 10%，两轮后有多少？','第一轮增加 100 × 0.1 = 10，变成 110。|第二轮增加 110 × 0.1 = 11，变成 121。|如果每轮只按最初的 100 增加，就只有 120。多出的 1 来自第一轮新增的 10。','增加 10% 就乘 1.1，增加 20% 就乘 1.2。只问新增量时，记得减去初始值。']]
+
+
+const round=x=>+x.toFixed(6),seq=n=>Array.from({length:n},(_,i)=>i),bank=L.map((l,k)=>seq(20).map(id=>{
+let i=id%5,a=i+2,b=i+4,n=12+3*i,m=a*b,d=8+i,p=10*a,t=50*a,r=round(a/10),s=(i+1)/100,x=100*a,y=40+10*i,z=19+10*i
+let [q,v,h]=[
+[
+[`有 ${n} 枚蓝棋子和 ${b} 枚白棋子，共几枚？`,n+b,`两种合起来，${n} + ${b}`],
+[`车上有 ${n} 人，下车 ${a} 人，还剩几人？`,n-a,`下车后变少，${n} − ${a}`],
+[`小林走了 ${n} 米，小齐走了 ${b} 米，相差几米？`,n-b,`用大数减小数，${n} − ${b}`],
+[`又放入 ${a} 个球后共有 ${n+1} 个，原有几个？`,n+1-a,`倒过来，把放入的拿掉，${n+1} − ${a}`]],
+[
+[`${a} 排座位，每排 ${b} 个，共几个？`,m,`${a} 个 ${b} 相加，${a} × ${b}`],
+[`${m} 颗糖平均分给 ${b} 人，每人几颗？`,a,`总量除以人数，${m} ÷ ${b}`],
+[`${m} 朵花每 ${a} 朵扎成一束，能扎几束？`,b,`总量除以每束数量，${m} ÷ ${a}`],
+[`买 ${a} 支同价笔花了 ${a*3} 元，买 ${b} 支要多少元？`,b*3,`每支 ${a*3} ÷ ${a} = 3 元，再算 3 × ${b}`]],
+[
+[`${n} + ${a} × 3 = ?`,n+a*3,`先乘得 ${a*3}，再加 ${n}`],
+[`(${n} − ${a}) × 2 = ?`,(n-a)*2,`括号内是 ${n-a}，再乘 2`],
+[`${m} ÷ ${b} × 3 = ?`,a*3,`从左往右，先除得 ${a}，再乘 3`],
+[`有 ${y} 元，买了 ${a} 本每本 ${b} 元的本子，还剩多少元？`,y-m,`花去 ${a} × ${b} = ${m} 元，再算 ${y} − ${m}`]],
+[
+[`蛋糕平均切成 ${d} 块，取 ${a} 块。写成 ${'□'}/${d}，方框填几？`,a,`分子就是取出的块数，取了 ${a} 块`],
+[`${d*3} 张卡片的 ${a}/${d} 是几张？`,3*a,`每份 ${d*3} ÷ ${d} = 3 张，取 ${a} 份`],
+[`${a}/${d} + 1/${d} = □/${d}，方框填几？`,a+1,`每份大小相同，份数相加，${a} + 1`],
+[`一瓶水喝掉 ${a}/${d+2*i}，还剩 □/${d+2*i}，方框填几？`,d+2*i-a,`一整瓶有 ${d+2*i} 份，减掉 ${a} 份`]],
+[
+[`${a} 角 ${i+1} 分等于多少元？`,r+s,`${a} 角是 ${r} 元，另加 ${s} 元`],
+[`${r} + ${s} + 1 = ?`,1+r+s,`十分位是 ${a}，百分位是 ${i+1}，整数部分是 1`],
+[`用 5 元买 ${round(1+r+s)} 元的笔，找回多少元？`,4-r-s,`换成分，500 − ${Math.round((1+r+s)*100)}，再除以 100`],
+[`${r} 和 ${round(r-.01)}，较大的数是多少？`,r,`把 ${r} 写成 ${r.toFixed(2)}，它比另一个数多 0.01`]],
+[
+[`${t} 的 ${p}% 是多少？`,t*r,`把 ${p}% 换成 ${r}，算 ${t} × ${r}`],
+[`20 题做对 ${a*2} 题，正确率是百分之几？填数字。`,p,`${a*2} ÷ 20 = ${r}，再乘 100`],
+[`原价 ${x} 元，降价 ${p}%，实付多少元？`,x-x*r,`优惠 ${x} × ${r} = ${x*r} 元，从原价减去`],
+[`上月销量 ${y} 件，本月增加 10%，本月卖了几件？`,y*1.1,`增加 ${y/10} 件，再加上原来的 ${y} 件`]],
+[
+[`${m} 是 ${a} 的几倍？`,b,`看看能分成多少份，${m} ÷ ${a}`],
+[`${b} 的 ${a} 倍是多少？`,m,`${a} 份 ${b}，即 ${b} × ${a}`],
+[`某个数的 ${a} 倍是 ${a*9}，这个数是多少？`,9,`逆推一份，${a*9} ÷ ${a}`],
+[`原有 ${b} 棵树，现比原来多 ${a} 倍，现在几棵？`,b*(a+1),`连原来的共 ${a+1} 份，算 ${b} × ${a+1}`]],
+[
+[`糖与水的质量比为 1∶${b}，用 ${a} 克糖，需要几克水？`,m,`每份 ${a} 克，水有 ${b} 份`],
+[`红蓝球数量比为 2∶3，共 ${5*a} 个，红球几个？`,a*2,`共 5 份，每份 ${a} 个，红球占 2 份`],
+[`果汁与水的比为 ${a}∶3，水有 ${b*3} 毫升，果汁几毫升？`,m,`每份 ${b*3} ÷ 3 = ${b} 毫升，果汁占 ${a} 份`],
+[`${a}∶${b} = ${a*3}∶□，方框填几？`,b*3,`左项乘 3，右项也乘 3，即 ${b} × 3`]],
+[
+[`−${b}℃ 升高 ${a+4+i}℃，变成多少℃？`,a+4+i-b,`先升 ${b}℃ 到 0，再升剩下的部分`],
+[`${a}℃ 降低 ${b+i}℃，变成多少℃？`,a-b-i,`从 ${a} 向左走 ${b+i} 格，穿过 0`],
+[`−${a} 和 −${b} 中，哪个数更大？`,-a,`负数中，离 0 较近的更大`],
+[`数轴上 −${a} 到 ${b} 相距多少格？`,a+b,`分两段走，${a} + ${b}`]],
+[
+[`${z} 四舍五入到整十是多少？`,z+1,`个位是 9，向上取整十`],
+[`${y+3} + ${z}，两个数分别取最近的整十再相加，估算结果是多少？`,y+z+1,`分别取 ${y} 和 ${z+1}，再相加`],
+[`${y+6} + 29 的准确值是多少？`,y+35,`先加 30，再减 1，${y+36} − 1`],
+[`${y+7} − 19 的准确值是多少？`,y-12,`先减 20，再加 1，${y-13} + 1`]],
+[
+[`${a}³ 等于多少？`,a**3,`${a} × ${a} × ${a}`],
+[`把 ${Array(a).fill(3).join(' × ')} 写成 3 的几次方？`,a,`数一数，有 ${a} 个 3 相乘`],
+[`从 1 开始翻倍 ${a} 次，结果是多少？`,2**a,Array(a).fill(2).join(' × ')],
+[`第 1 天有 ${a} 个点，每天变成前一天的 2 倍，第 4 天有几个点？`,a*8,`一共翻倍 3 次，${a} × 2 × 2 × 2`]],
+[
+[`${x} 积分每轮增加 10%，两轮后总共多少？`,x*1.21,`第一轮后 ${round(x*1.1)}，再乘 1.1`],
+[`${x} 积分每轮增加 20%，第二轮单独新增多少？`,x*.24,`第一轮后 ${x*1.2}，用这个数乘 0.2`],
+[`${x} 积分每轮增加 10%，两轮累计新增多少？`,x*.21,`最后有 ${round(x*1.21)}，减去起初的 ${x}`],
+[`${t} 积分每轮增加 20%，两轮后比每轮只按最初积分增加 20% 多多少？`,t*.04,`第一轮新增 ${t*.2}，这部分在第二轮又增加了 ${t*.2} × 0.2`]]
+][k][Math.floor(id/5)]
+return {q,v:round(v),h,k,id,key:k+'-'+id}
+}))
+
+
+const $=id=>document.getElementById(id),key='shugan-lessons-v1',all=bank.flat(),empty=()=>({k:0,answers:{},last:{}})
+let db=empty(),batch=[],done={},mode='',k
+function warn(){$('warn').textContent='当前浏览器无法保存进度，请在关闭前从学习记录中导出备份。'}
+try{db=JSON.parse(localStorage.getItem(key))||empty()}catch{warn()}
+function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
+const rec=q=>db.answers[q.key],wrong=()=>all.filter(q=>rec(q)&&!rec(q).ok),count=j=>bank[j].filter(q=>rec(q)?.ever).length,passed=()=>L.filter((_,i)=>count(i)>=5).length
+function nav(){
+$('errors').textContent='错题本 · '+wrong().length
+$('side').innerHTML=`<div class="row"><b>四周学习计划</b><small>${passed()} / 12 课</small></div><progress value="${passed()}" max="12"></progress><nav>`+L.map(([name],j)=>`${j%3?'':`<h4>第 ${1+j/3} 周　${weeks[j/3]}</h4>`}<button class="${j===k?'active':''}" onclick="go(${j})"><span>${String(j+1).padStart(2,'0')}</span>${name}<i>${count(j)>=5?'<b class="correct">✓</b>':count(j)?count(j)+'/5':'○'}</i></button>`).join('')+'</nav>'
+$('mobile').innerHTML=L.map(([name],j)=>`<option value="${j}" ${j===k?'selected':''}>第 ${1+Math.floor(j/3)} 周　${j+1}. ${name}　${count(j)>=5?'✓':count(j)+'/5'}</option>`).join('')
+}
+function lab(n){
+let orange=`<svg class="orange" viewBox="0 0 56 62"><path d="M28 19Q23 0 46 3Q44 16 28 15" fill="#328463"/><path d="M29 18L24 8" stroke="#845022" stroke-width="3" stroke-linecap="round"/><ellipse cx="28" cy="36" rx="25" ry="23" fill="#f58b29"/><ellipse cx="26" cy="33" rx="22" ry="20" fill="#ffa837"/><path d="M13 29Q15 24 20 23" stroke="#ffe3a2" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="38" cy="42" r="1.7" fill="#e78329"/><circle cx="34" cy="46" r="1.6" fill="#e78329"/></svg>`
+let fruit=a=>`<div class="group" style="--n:${a>4?Math.ceil(a/2):a}">${orange.repeat(a)}</div>`,bar=(a,b)=>`<div class="bar">${seq(b).map(i=>`<i class="${i<a?'fill':''}"></i>`).join('')}</div>`,series=a=>`<svg viewBox="0 0 440 132">${a.map((x,i)=>{let w=430/a.length,h=85*x/a.at(-1);return `<rect x="${i*w+10}" y="${126-h}" width="${w-10}" height="${h}" fill="${i===a.length-1?'#167565':'#82c7af'}" rx="5"/><text x="${i*w+w/2+5}" y="${115-h}" text-anchor="middle" fill="#17534a" font-size="16">${round(x)}</text>`}).join('')}</svg>`
+let [pic,f,note]=[
+()=>[fruit(4)+'<b>＋</b>'+fruit(n),`4 + ${n} = ${4+n}`,`拿走刚放入的 ${n} 个，${4+n} − ${n} = 4`],
+()=>[Array(3).fill(fruit(n)).join('＋'),`3 × ${n} = ${3*n}`,`平均分回 3 袋，每袋 ${3*n} ÷ 3 = ${n} 个`],
+()=>[fruit(2)+'＋ ('+fruit(n)+' × 2 )',`2 + ${n} × 2 = ${2+n*2}`,`先数两袋里的 ${2*n} 个，再加散装的 2 个`],
+()=>[bar(n,8),`${n}/8`,`每格是 1/8，还剩 ${8-n} 格没涂色`],
+()=>[bar(n,10),`${n} 角 = ${(n/10).toFixed(1)} 元`,`每格代表 0.1 元，合起来是 ${10*n} 分`],
+()=>[bar(n/5,20),`80 − ${.8*n|0} = ${80-.8*n} 元`,`原价 80 元，绿色代表省下的 ${n}%，即 ${round(.8*n)} 元`],
+()=>[`<div style="width:95%">${bar(2,10)}${bar(n*2,10)}</div>`,`2 × ${n} = ${2*n}`,`上方 2 格算一份，下方有 ${n} 份`],
+()=>[series([n,3*n]),`${n} + ${3*n} = ${4*n} 毫升`,'左边是果汁，右边是水，始终保持 1∶3'],
+()=>[seq(11).map(i=>`<div class="num ${i-5===n?'hit':''}">${i-5}</div>`).join(''),`${n} ℃`,n?`从 0 向${n<0?'左':'右'}走 ${Math.abs(n)} 格`:'正好在原点'],
+()=>[`<h2>先凑整　40 + 20 = 60</h2>`,`40 + ${n} = ${40+n}`,n===20?'刚好是整十':`再${n>20?'加上':'减去'} ${Math.abs(n-20)}，得到准确值`],
+()=>[series(seq(n+1).map(i=>2**i)),`2<sup>${n}</sup> = ${2**n}`,Array(n).fill(2).join(' × ')+'，从 1 开始翻倍'],
+()=>[series(seq(n+1).map(i=>100*1.1**i)),`第 ${n} 轮后有 ${round(100*1.1**n)} 积分`,`起点 100，每轮乘 1.1，本轮增加 ${round(10*1.1**(n-1))}`]
+][k]()
+$('viz').innerHTML=`<div class="visual">${pic}</div><div class="formula">${f}</div><div class="center">${note}</div>`;$('val').textContent=n
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pick(){
+let pool=bank[k].filter(q=>!rec(q)),last=db.last[k]||[],out=[]
+for(let repeat of [false,true]){
+let p=shuffle(pool.filter(q=>last.includes(q.id)===repeat))
+while(p.length&&out.length<5){
+let i=p.findIndex(q=>!out.some(v=>Math.floor(v.id/5)===Math.floor(q.id/5)))
+out.push(p.splice(i<0?0:i,1)[0])
+}}
+db.last[k]=out.map(q=>q.id);save();return out
+}
+function go(j){
+k=db.k=j;mode='new';done={};batch=pick();nav()
+let [name,title,intro,label,min,max,n,example,steps]=L[k]
+$('main').innerHTML=`<div class="row"><span class="badge">第 ${1+Math.floor(k/3)} 周　·　${name}</span><small>第 ${k+1} / 12 课</small></div>
+<h1>${title}</h1><p>${intro}</p>
+<div class="lab"><div class="row"><strong>动手试一试</strong><small>拖动滑块，看看变化</small></div><div id="viz"></div><label class="range">${label}<input type="range" min="${min}" max="${max}" step="${k===5?5:k===7?10:1}" value="${n}" oninput="lab(+this.value)"><b id="val"></b></label></div>
+<div class="card"><div class="purple sub">跟着算一遍</div><h3>${example}</h3><ol class="steps">${steps.split('|').map(t=>`<li>${t}</li>`).join('')}</ol></div>
+<div class="row call"><div><h2>随堂练习</h2><div id="stats" class="muted"></div></div><button class="primary" onclick="jump('quiz')">去练习 ↓</button></div>
+<div id="quiz"></div><footer>每课累计答对或订正 5 道不同的题即完成。刷新会重新抽取未作答的题，未提交的输入不保留。<br>进度保存在本浏览器，可从「学习记录」导出备份。</footer>`
+lab(n);quiz();window.scrollTo(0,0)
+}
+function jump(id){$(id).scrollIntoView({block:'start'})}
+function review(){
+if(!wrong().length){popup('错题本','<p>目前没有待订正的题。答错后，可以来这里重新尝试。</p>');return}
+mode='wrong';batch=shuffle(wrong()).slice(0,5);done={};quiz();jump('quiz')
+}
+function practice(){mode='practice';batch=shuffle([...bank[k]]).slice(0,5);done={};quiz();jump('quiz')}
+function more(){go(k);jump('quiz')}
+function quiz(){
+$('quiz').innerHTML=`<div class="row"><b>${mode==='new'?'本轮新题':mode==='wrong'?'错题重练 · 各课':'复习模式'} · ${batch.length} 道</b><button class="outline" onclick="more()">${mode==='new'?'换一组':'返回本课新题'}</button></div>
+<p class="sub">${mode==='new'?'先做没答过的题，剩余不足 5 道时全部抽出。':'复习保留首次成绩。'} 输入数字，按回车也能提交。</p>`+
+batch.map((q,i)=>`<article class="card"><small>第 ${i+1} 题　·　${L[q.k][0]}</small><div class="q" id="q${i}">${q.q}</div><form class="answer" onsubmit="check(event,${i})"><input type="text" aria-labelledby="q${i}" placeholder="输入答案" autocomplete="off" maxlength="30" required><button class="primary">提交答案</button></form><details><summary>需要一点提示？</summary><p>${L[q.k][9]}</p></details><div aria-live="polite" id="msg${i}"></div></article>`).join('')+'<div id="result" aria-live="polite"></div>'
+statusLine()
+}
+function check(e,i){
+e.preventDefault();let q=batch[i],form=e.target,input=form.querySelector('input'),str=input.value.trim().normalize('NFKC').replace('−','-'),box=$('msg'+i)
+if(done[i]!==undefined)return
+if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(str)){box.innerHTML='<div class="bad">请输入数字，例如 3、−2 或 0.5，不用写单位。</div>';return}
+let ok=Math.abs(Number(str)-q.v)<1e-8,old=rec(q)
+done[i]=ok;db.answers[q.key]={ever:old?.ever||ok,first:old?.first??ok,ok,tries:(old?.tries||0)+1,value:Number(str)}
+save();nav();input.disabled=true;form.querySelector('button').disabled=true
+box.innerHTML=`<div class="${ok?'ok':'bad'}"><b>${ok?'答对了！':'正确答案是 '+q.v+'，已加入错题本。'}</b><br>${q.h}。${!ok?`<br><button class="outline" onclick="retry(${i})">再试一次</button>`:''}</div>`
+statusLine()
+}
+function retry(i){delete done[i];let box=$('msg'+i),form=box.parentElement.querySelector('form');box.innerHTML='';form.reset();for(let el of form.elements)el.disabled=false;form.elements[0].focus();statusLine()}
+function statusLine(){
+let left=bank[k].filter(q=>!rec(q)).length,total=Object.keys(done).length
+$('stats').textContent=`本课已答对 ${count(k)} / 20　·　剩余新题 ${left}　·　${count(k)>=5?'已完成 ✓':'目标 5 题'}`
+$('result').innerHTML=`<div class="card"><h3>${!batch.length?'本课新题已全部做完':total===batch.length?'本轮答对 '+Object.values(done).filter(Boolean).length+' / '+total:'本轮已提交 '+total+' / '+batch.length}</h3><div class="links" style="flex-wrap:wrap">${wrong().length?'<button class="outline" onclick="review()">重练错题</button>':''}${left?'<button class="outline" onclick="more()">再抽新题</button>':'<button class="outline" onclick="practice()">随机复习</button>'}<button class="primary" onclick="${k<11?'go('+(k+1)+')':'records()'}">${k<11?'下一课 →':'查看学习记录'}</button></div></div>`
+}
+
+
+function popup(title,body){$('modal').innerHTML=`<div class="row"><h2>${title}</h2><button onclick="$('modal').close()">关闭</button></div>${body}`;$('modal').showModal()}
+function records(){
+popup('学习记录',`<p>已完成 ${passed()} / 12 课　·　待订正 ${wrong().length} 题</p><small>每课累计答对 5 道不同题即可打勾。点开课程可查看作答记录。</small>`+bank.map((set,j)=>{
+let a=set.filter(rec)
+return `<details><summary>${L[j][0]}　${count(j)>=5?'✓':''} 已答 ${a.length}　首次正确 ${a.filter(q=>rec(q).first).length}</summary>${a.map(q=>`<p>${q.q}<br>最近填写 ${rec(q).value}　${rec(q).ok?'✓':'待订正'}　共 ${rec(q).tries} 次<br>${q.h}。答案 ${q.v}</p>`).join('')||'还没有提交答案。'}</details>`}).join('')+`<hr><p class="sub">换设备、移动文件或清除浏览器数据前，请先导出备份。导入会替换当前进度。</p><button class="primary" onclick="backup()">导出进度</button><button class="outline" onclick="$('file').click()">导入进度</button><input type="file" id="file" hidden accept=".json" onchange="restore(this.files[0])">`)
+}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='数感小课-进度.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+async function restore(file){
+if(!file)return
+try{let d=JSON.parse(await file.text()),b=empty()
+if(!Number.isInteger(d.k)||!L[d.k]||!d.answers||!d.last)throw 1
+b.k=d.k
+for(let q of all){let a=d.answers[q.key];if(!a)continue
+if(typeof a.first!=='boolean'||typeof a.ok!=='boolean'||!Number.isFinite(a.value)||!Number.isInteger(a.tries)||a.tries<1)throw 1
+b.answers[q.key]={first:a.first,ok:a.ok,value:a.value,tries:a.tries,ever:!!a.ever||a.ok}}
+if(confirm('用备份替换当前进度吗？')){db=b;save();$('modal').close();go(db.k)}
+}catch{alert('无法读取，请选择从本网页导出的 JSON 进度文件。')}
+}
+go(db.k)
+
+</script></html>
